@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Page d'accueil -->
+  <url>
+    <loc>https://pharmaci.ci/</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://pharmaci.ci/assets/og-image.jpg</image:loc>
+      <image:title>PharmaCI — Pharmacie en ligne Côte d'Ivoire</image:title>
+    </image:image>
+  </url>
+
+  <!-- Catalogue médicaments -->
+  <url>
+    <loc>https://pharmaci.ci/medicaments</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Pharmacies de garde -->
+  <url>
+    <loc>https://pharmaci.ci/pharmacies-de-garde</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Livraison à domicile -->
+  <url>
+    <loc>https://pharmaci.ci/livraison</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Catégories -->
+  <url>
+    <loc>https://pharmaci.ci/categorie/analgesiques</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pharmaci.ci/categorie/antibiotiques</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pharmaci.ci/categorie/vitamines</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pharmaci.ci/categorie/antipaludeens</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pharmaci.ci/categorie/dermatologie</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- À propos / Contact -->
+  <url>
+    <loc>https://pharmaci.ci/contact</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://pharmaci.ci/mentions-legales</loc>
+    <lastmod>2025-02-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
+</urlset>

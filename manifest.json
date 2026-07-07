@@ -1,0 +1,33 @@
+{
+  "name": "PharmaCI - Pharmacie en Ligne Côte d'Ivoire",
+  "short_name": "PharmaCI",
+  "description": "Commandez vos médicaments en ligne et recevez-les à domicile en Côte d'Ivoire. Livraison rapide, médicaments certifiés.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f9f4",
+  "theme_color": "#00a86b",
+  "orientation": "any",
+  "lang": "fr",
+  "categories": ["health", "shopping", "medical"],
+  "icons": [
+    { "src": "icons/icon-72.png",   "sizes": "72x72",   "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-96.png",   "sizes": "96x96",   "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-128.png",  "sizes": "128x128", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-144.png",  "sizes": "144x144", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-152.png",  "sizes": "152x152", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-192.png",  "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-384.png",  "sizes": "384x384", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png",  "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/screenshot-mobile.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow" },
+    { "src": "assets/screenshot-desktop.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide" }
+  ],
+  "shortcuts": [
+    { "name": "Commander maintenant", "short_name": "Commander", "description": "Parcourir les médicaments", "url": "/?view=shop", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Pharmacies de garde", "short_name": "Garde", "description": "Voir les pharmacies ouvertes", "url": "/?view=pharmacies", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Mon panier", "short_name": "Panier", "description": "Voir mon panier", "url": "/?view=cart", "icons": [{ "src": "icons/icon-96.png", "sizes": "96x96" }] }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

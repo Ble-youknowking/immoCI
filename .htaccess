@@ -1,0 +1,104 @@
+# ═══════════════════════════════════════════════════
+#  PharmaCI — Apache Configuration
+#  by Issiaka Dev — Tous droits réservés
+# ═══════════════════════════════════════════════════
+
+Options -Indexes
+Options +FollowSymLinks
+
+# ── REWRITE ENGINE (SPA Routing) ──
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Remove trailing slash
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.*)/$ /$1 [L,R=301]
+
+  # SPA fallback — serve index.html for all routes
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ── SECURITY HEADERS ──
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self), payment=(self)"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Remove server signature
+  Header always unset X-Powered-By
+  Header always unset Server
+</IfModule>
+
+# ── COMPRESSION (GZIP) ──
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml application/xhtml+xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/woff2 font/woff
+</IfModule>
+
+# ── BROWSER CACHING ──
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # HTML — no cache (always fresh)
+  ExpiresByType text/html                     "access plus 0 seconds"
+
+  # Service Worker — no cache
+  <FilesMatch "sw\.js$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </FilesMatch>
+
+  # Manifest
+  ExpiresByType application/manifest+json     "access plus 1 week"
+
+  # CSS & JS
+  ExpiresByType text/css                      "access plus 1 year"
+  ExpiresByType application/javascript        "access plus 1 year"
+
+  # Images
+  ExpiresByType image/png                     "access plus 1 year"
+  ExpiresByType image/jpg                     "access plus 1 year"
+  ExpiresByType image/jpeg                    "access plus 1 year"
+  ExpiresByType image/webp                    "access plus 1 year"
+  ExpiresByType image/svg+xml                 "access plus 1 year"
+  ExpiresByType image/gif                     "access plus 1 year"
+  ExpiresByType image/x-icon                  "access plus 1 year"
+
+  # Fonts
+  ExpiresByType font/woff2                    "access plus 1 year"
+  ExpiresByType font/woff                     "access plus 1 year"
+  ExpiresByType font/ttf                      "access plus 1 year"
+  ExpiresByType application/font-woff2        "access plus 1 year"
+</IfModule>
+
+# ── MIME TYPES ──
+<IfModule mod_mime.c>
+  AddType application/manifest+json           .webmanifest .json
+  AddType image/svg+xml                       .svg
+  AddType font/woff2                          .woff2
+  AddType font/woff                           .woff
+  AddType application/javascript              .js
+</IfModule>
+
+# ── ERROR PAGES ──
+ErrorDocument 404 /index.html
+ErrorDocument 403 /index.html
+ErrorDocument 500 /index.html
+
+# ── BLOCK SENSITIVE FILES ──
+<FilesMatch "\.(env|log|sql|bak|conf|htpasswd)$">
+  Order deny,allow
+  Deny from all
+</FilesMatch>

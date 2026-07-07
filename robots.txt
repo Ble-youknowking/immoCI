@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://pharmaci.ci/sitemap.xml
+
+# Disallow admin
+Disallow: /admin
+Disallow: /api/
+Disallow: /.env
+Disallow: /sw.js
+
+# Crawl delay
+Crawl-delay: 1
